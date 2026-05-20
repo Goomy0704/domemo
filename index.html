@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Domemo" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.svg" />
+    <link rel="icon" href="/icons/icon-192.svg" />
+    <title>Domemo</title>
+  </head>
+  <body>
+    <main class="app" aria-label="Photo memo board">
+      <section class="board" id="board" aria-label="White memo board"></section>
+
+      <div class="topbar" aria-label="Board controls">
+        <button class="dot-button" id="exportButton" type="button" aria-label="Export board">
+          <span></span>
+        </button>
+      </div>
+
+      <button class="add-button" id="addButton" type="button" aria-label="Add photo memo">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+      </button>
+
+      <section class="capture-layer" id="captureLayer" aria-hidden="true">
+        <div class="capture-actions" id="captureActions">
+          <button type="button" id="cameraButton">촬영</button>
+          <button type="button" id="libraryButton">사진 선택</button>
+        </div>
+
+        <section class="cropper" id="cropper" aria-label="Square crop editor">
+          <div class="crop-frame" id="cropFrame">
+            <img id="cropImage" alt="" />
+          </div>
+          <textarea id="captionInput" maxlength="140" placeholder="memo" autocomplete="off"></textarea>
+          <input id="zoomInput" type="range" min="100" max="400" value="115" aria-label="Crop zoom" />
+          <div class="crop-controls">
+            <button type="button" id="cancelCrop">취소</button>
+            <button type="button" id="doneCrop">완료</button>
+          </div>
+        </section>
+      </section>
+
+      <input class="file-input" id="cameraInput" type="file" accept="image/*" capture="environment" />
+      <input class="file-input" id="libraryInput" type="file" accept="image/*" />
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
